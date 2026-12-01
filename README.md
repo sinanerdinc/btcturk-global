@@ -8,9 +8,18 @@ Async Python client (REST + WebSocket) and MCP server for the [BtcTurk Global AP
 - WebSocket client with automatic reconnect, re-login, re-subscribe and a locally maintained order book.
 - MCP server (stdio) with public, private, trading and withdrawal tools; write tools are off by default.
 
-Requires Python 3.12+.
+Requires Python 3.11+.
 
 ## Install
+
+From [PyPI](https://pypi.org/project/btcturk-global/):
+
+```bash
+pip install btcturk-global            # client only
+pip install "btcturk-global[mcp]"     # client + MCP server
+```
+
+From source:
 
 ```bash
 git clone <repo-url> btcturk-global
@@ -31,6 +40,8 @@ BTCTURK_API_SECRET=your-private-key
 
 - Do not wrap values in quotes; quoted values are rejected with a clear error.
 - `.env` is read from the current working directory; real environment variables win over `.env`.
+- If you installed from PyPI there is no project folder, so `.env` is not found automatically. Pass the keys
+  through the `env` block of your MCP config instead (see below).
 - The secret is held as a `SecretStr` and never appears in logs, `repr` or tool output.
 - Without credentials only public endpoints work.
 
@@ -144,7 +155,30 @@ variables only (and `.env` in its working directory).
 The `get_live_*` tools open a single WebSocket lazily and keep up to 50 subscriptions (least recently used
 pairs are dropped). Their output includes `received_at_ms` and `age_seconds`.
 
-### Run locally
+### Run from PyPI
+
+With [uv](https://docs.astral.sh/uv/) installed, `uvx` downloads and runs the server without a clone.
+Put the keys in the `env` block, since there is no project `.env` to read:
+
+```json
+{
+  "mcpServers": {
+    "btcturk-global": {
+      "command": "uvx",
+      "args": ["--from", "btcturk-global[mcp]", "btcturk-global-mcp"],
+      "env": {
+        "BTCTURK_API_KEY": "your-public-key",
+        "BTCTURK_API_SECRET": "your-private-key"
+      }
+    }
+  }
+}
+```
+
+Remove the `env` block if you only need public tools. To enable trading or withdrawals, add
+`"BTCTURK_MCP_ALLOW_TRADING": "1"` or `"BTCTURK_MCP_ALLOW_WITHDRAWALS": "1"` to the same block.
+
+### Run from source
 
 ```bash
 uv sync --extra mcp

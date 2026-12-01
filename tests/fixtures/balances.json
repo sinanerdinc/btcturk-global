@@ -1,0 +1,37 @@
+{
+  "data": [
+    {
+      "asset": "TRY",
+      "assetName": "Türk Lirası",
+      "balance": "27223.7283250757643288",
+      "locked": "4874.3628685722294523",
+      "free": "22349.3654565035348765",
+      "orderFund": "4874.3628685722294523",
+      "requestFund": "0",
+      "precision": 2,
+      "timestamp": 1735866257711,
+      "averageCosts": [
+        { "symbol": "TRY", "cost": null },
+        { "symbol": "USDT", "cost": null }
+      ]
+    },
+    {
+      "asset": "BTC",
+      "assetName": "Bitcoin",
+      "balance": "9.7502186644553258",
+      "locked": "3.3109771999999998",
+      "free": "6.439241464455326",
+      "orderFund": "3.3109771999999998",
+      "requestFund": "0",
+      "precision": 8,
+      "timestamp": 1735866257711,
+      "averageCosts": [
+        { "symbol": "TRY", "cost": "1245000.12" },
+        { "symbol": "USDT", "cost": "42500.55" }
+      ]
+    }
+  ],
+  "success": true,
+  "message": null,
+  "code": 0
+}

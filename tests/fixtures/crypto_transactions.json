@@ -1,0 +1,22 @@
+{
+  "success": true,
+  "message": "SUCCESS",
+  "code": 0,
+  "data": [
+    {
+      "id": 48705286,
+      "timestamp": 1648301802887,
+      "amount": "0.5",
+      "preciseAmount": 0.5,
+      "fee": "0",
+      "tax": "0",
+      "balanceType": "deposit",
+      "currencySymbol": "USDT",
+      "address": "TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX",
+      "tag": null,
+      "txHash": "0xabc...",
+      "confirmationCount": 12,
+      "isConfirmed": true
+    }
+  ]
+}

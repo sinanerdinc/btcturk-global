@@ -1,0 +1,67 @@
+{
+  "success": true,
+  "message": null,
+  "code": 0,
+  "data": {
+    "timeZone": "UTC",
+    "serverTime": 1735866257711,
+    "symbols": [
+      {
+        "id": 19,
+        "name": "BTCUSDT",
+        "nameNormalized": "BTC_USDT",
+        "status": "TRADING",
+        "numerator": "BTC",
+        "denominator": "USDT",
+        "numeratorScale": 8,
+        "denominatorScale": 0,
+        "hasFraction": false,
+        "filters": [
+          {
+            "filterType": "PRICE_FILTER",
+            "minPrice": "68253.568",
+            "maxPrice": "102380.352",
+            "tickSize": "1",
+            "minExchangeValue": "9.91",
+            "minAmount": null,
+            "maxAmount": null
+          }
+        ],
+        "orderMethods": ["MARKET", "LIMIT"],
+        "displayFormat": "#,###",
+        "commissionFromNumerator": false,
+        "order": 2000,
+        "priceRounding": false,
+        "isNew": false,
+        "marketPriceWarningThresholdPercentage": 0.25,
+        "maximumOrderAmount": null,
+        "maximumLimitOrderPrice": 853560.0,
+        "minimumLimitOrderPrice": 8535.6
+      }
+    ],
+    "currencies": [
+      {
+        "id": 2,
+        "symbol": "BTC",
+        "name": "Bitcoin",
+        "minWithdrawal": 0.0005,
+        "minDeposit": 0.0001,
+        "precision": 8,
+        "address": { "minLen": 25, "maxLen": 96 },
+        "currencyType": "CRYPTO",
+        "tag": { "enable": false, "name": null, "minLen": null, "maxLen": null },
+        "color": "#d48222",
+        "isAddressRenewable": true,
+        "getAutoAddressDisabled": true,
+        "isPartialWithdrawalEnabled": true,
+        "isNew": false
+      }
+    ],
+    "currencyOperationBlocks": [
+      { "currencySymbol": "Btc", "withdrawalDisabled": false, "depositDisabled": false },
+      { "currencySymbol": "Usdt", "withdrawalDisabled": false, "depositDisabled": false },
+      { "currencySymbol": "Trc20Usdt", "withdrawalDisabled": false, "depositDisabled": false },
+      { "currencySymbol": "Mkr", "withdrawalDisabled": true, "depositDisabled": true }
+    ]
+  }
+}

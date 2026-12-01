@@ -1,0 +1,43 @@
+{
+  "success": true,
+  "message": null,
+  "code": 0,
+  "data": {
+    "asks": [
+      {
+        "id": 16060235,
+        "price": "85420.00",
+        "amount": "0.09733687",
+        "quantity": "0.09733687",
+        "stopPrice": "0.00",
+        "pairSymbol": "BTCUSDT",
+        "pairSymbolNormalized": "BTC_USDT",
+        "type": "sell",
+        "method": "limit",
+        "orderClientId": "da593000-6eb3-4a1c-ba26-c616122a0210",
+        "time": 0,
+        "updateTime": 1591286401373,
+        "status": "Untouched",
+        "leftAmount": "0.09733687"
+      }
+    ],
+    "bids": [
+      {
+        "id": 16071095,
+        "price": "85391.00",
+        "amount": "0.08956055",
+        "quantity": "0.08956055",
+        "stopPrice": "0.00",
+        "pairSymbol": "BTCUSDT",
+        "pairSymbolNormalized": "BTC_USDT",
+        "type": "buy",
+        "method": "limit",
+        "orderClientId": "da593000-6eb3-4a1c-ba26-c616122a0210",
+        "time": 0,
+        "updateTime": 1591352311273,
+        "status": "Untouched",
+        "leftAmount": "0.08956055"
+      }
+    ]
+  }
+}

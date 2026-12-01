@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "pair": "BTCUSDT",
+      "pairNormalized": "BTC_USDT",
+      "timestamp": 1790169091385.0,
+      "last": 85417.0,
+      "high": 87232.0,
+      "low": 85274.0,
+      "bid": 85391.0,
+      "ask": 85420.0,
+      "open": 86140.0,
+      "volume": 12.97543029,
+      "average": 86325.65288585,
+      "daily": -720.0,
+      "dailyPercent": -0.839331321105177617831437200,
+      "denominatorSymbol": "USDT",
+      "numeratorSymbol": "BTC",
+      "order": 0
+    }
+  ],
+  "success": true,
+  "message": null,
+  "code": 0
+}

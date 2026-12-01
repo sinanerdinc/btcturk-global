@@ -1,0 +1,29 @@
+{
+  "success": true,
+  "message": null,
+  "code": 0,
+  "data": [
+    {
+      "pair": "BTCUSDT",
+      "pairNormalized": "BTC_USDT",
+      "numerator": "BTC",
+      "denominator": "USDT",
+      "date": 1790168707937,
+      "tid": "101963842125958698",
+      "price": "85400",
+      "amount": "0.01170258",
+      "side": "buy"
+    },
+    {
+      "pair": "BTCUSDT",
+      "pairNormalized": "BTC_USDT",
+      "numerator": "BTC",
+      "denominator": "USDT",
+      "date": 1790168707937,
+      "tid": "101963842125958699",
+      "price": "85400",
+      "amount": "0.00058489",
+      "side": "buy"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+[
+  {
+    "id": 19,
+    "pairSymbol": "BTCUSDT",
+    "numeratorId": 2,
+    "numeratorSymbol": "BTC",
+    "numeratorPrecision": 8,
+    "denominatorId": 7,
+    "denominatorSymbol": "USDT",
+    "denominatorPrecision": 0,
+    "isEnabled": true
+  }
+]

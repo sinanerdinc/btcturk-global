@@ -1,0 +1,14 @@
+[
+  {
+    "id": 43,
+    "currencySymbol": "USDT",
+    "channelSymbol": "TRC20USDT",
+    "channelName": "Tron (TRC20)"
+  },
+  {
+    "id": 38,
+    "currencySymbol": "USDT",
+    "channelSymbol": "USDT",
+    "channelName": "Ethereum (ERC20)"
+  }
+]

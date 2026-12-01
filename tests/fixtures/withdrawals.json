@@ -1,0 +1,24 @@
+[
+  {
+    "id": 778899,
+    "address": "bc1qxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+    "amount": -0.5,
+    "confirmationDate": null,
+    "confirmCount": 2,
+    "cryptoChannelId": 25,
+    "cryptoStatus": "PendingForUserAction",
+    "cryptoType": "Withdrawal",
+    "currencyId": 2,
+    "currencySymbol": "BTC",
+    "fee": -0.0001,
+    "feeCurrencyId": 2,
+    "pairLastPrice": null,
+    "remainingFunds": 0,
+    "tag": null,
+    "txHash": null,
+    "userId": 12345,
+    "uniqueTransactionId": "b1a2c3d4-e5f6-4789-0abc-def123456789",
+    "createdDate": "2025-08-24T10:00:00Z",
+    "updatedDate": "2025-08-24T10:00:05Z"
+  }
+]

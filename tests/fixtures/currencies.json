@@ -1,0 +1,30 @@
+[
+  {
+    "id": 2,
+    "name": "Bitcoin",
+    "symbol": "BTC",
+    "type": "Crypto",
+    "precision": 8,
+    "color": "#F7931A",
+    "images": [
+      { "size": "Medium", "url": "https://cdn.btcturk.com/img/mobile/BTC-c.png" },
+      { "size": "MediumMono", "url": "https://cdn.btcturk.com/img/mobile/BTC.png" }
+    ],
+    "isEnabled": true,
+    "isAirdrop": false
+  },
+  {
+    "id": 1,
+    "name": "Türk Lirası",
+    "symbol": "TRY",
+    "type": "Fiat",
+    "precision": 2,
+    "color": "#00A0DF",
+    "images": [
+      { "size": "Medium", "url": "https://cdn.btcturk.com/img/mobile/TRY-c.png" },
+      { "size": "MediumMono", "url": "https://cdn.btcturk.com/img/mobile/TRY.png" }
+    ],
+    "isEnabled": true,
+    "isAirdrop": false
+  }
+]

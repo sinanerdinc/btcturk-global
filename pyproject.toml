@@ -1,6 +1,6 @@
 [project]
 name = "btcturk-global"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unofficial Async Python client (REST + WebSocket) and MCP server for the BtcTurk Global API"
 readme = "README.md"
 requires-python = ">=3.11"

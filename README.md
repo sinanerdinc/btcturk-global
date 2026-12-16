@@ -1,5 +1,11 @@
 # btcturk-global
+## Disclaimer
 
+This is an **unofficial**, community-driven Python SDK and MCP (Model Context Protocol) server for **[BtcTurk Global API](https://docs.global.btcturk.com)**. This project is not affiliated with, endorsed, sponsored, or officially supported by BtcTurk or any of its subsidiaries.
+
+Use this software at your own risk. Cryptocurrency trading involves significant financial risk, and the authors or contributors of this repository cannot be held responsible for any financial losses, API rate-limit issues, or damages resulting from the use of this tool.
+
+## Overview
 Unofficial Async Python client (REST + WebSocket) and MCP server for the [BtcTurk Global API](https://docs.global.btcturk.com).
 
 - `httpx` with HTTP/2 and a long-lived keep-alive connection pool.

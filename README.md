@@ -1,6 +1,6 @@
 # btcturk-global
 
-Async Python client (REST + WebSocket) and MCP server for the [BtcTurk Global API](https://docs.global.btcturk.com).
+Unofficial Async Python client (REST + WebSocket) and MCP server for the [BtcTurk Global API](https://docs.global.btcturk.com).
 
 - `httpx` with HTTP/2 and a long-lived keep-alive connection pool.
 - Pydantic v2 models; every price, amount and balance is a `Decimal` (never `float`).

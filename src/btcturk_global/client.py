@@ -9,7 +9,7 @@ from datetime import date, datetime
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
 from types import TracebackType
-from typing import Any, Literal, TypeVar
+from typing import Any, Literal, TypeVar, cast
 
 import httpx
 from pydantic import TypeAdapter
@@ -65,7 +65,7 @@ def _parse(model: type[T] | Any, data: Any) -> T:
     if adapter is None:
         adapter = TypeAdapter(model)
         _adapters[model] = adapter
-    return adapter.validate_python(data)
+    return cast(T, adapter.validate_python(data))
 
 
 def format_decimal(value: DecimalInput, field: str) -> str:

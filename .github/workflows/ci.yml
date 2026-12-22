@@ -1,0 +1,78 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint:
+    name: Lint and type check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --extra mcp --group dev
+      - name: Ruff
+        run: uv run ruff check .
+      - name: Pyright
+        run: uv run pyright
+
+  test:
+    name: Tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install and test
+        run: |
+          uv sync --extra mcp --group dev --python ${{ matrix.python-version }}
+          uv run pytest
+
+  compat:
+    name: Dependencies (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Oldest versions the pyproject allows, on the oldest supported Python.
+          - name: lowest
+            python-version: "3.11"
+            flags: --resolution lowest-direct
+          # Newest versions the pyproject allows (catches upstream breakage, e.g. in mcp).
+          - name: latest
+            python-version: "3.13"
+            flags: --upgrade
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Test against ${{ matrix.name }} dependency versions
+        run: uv run --isolated --python ${{ matrix.python-version }} ${{ matrix.flags }} --extra mcp --group dev pytest
+
+  build:
+    name: Build and check the package
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Build
+        run: uv build
+      - name: Check metadata and README rendering
+        run: uvx twine check --strict dist/*

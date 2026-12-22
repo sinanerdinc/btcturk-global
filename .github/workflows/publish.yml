@@ -17,9 +17,20 @@ jobs:
         with:
           enable-cache: true
 
-      - name: Install and test
+      - name: Check the release tag matches the package version
+        run: |
+          version=$(uv run --no-project python -c "import re,pathlib; print(re.search(r'__version__ = \"(.+?)\"', pathlib.Path('src/btcturk_global/__init__.py').read_text()).group(1))")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Release tag $GITHUB_REF_NAME does not match the package version v$version."
+            echo "Bump __version__ in src/btcturk_global/__init__.py and create the release again."
+            exit 1
+          fi
+
+      - name: Install, lint and test
         run: |
           uv sync --extra mcp --group dev
+          uv run ruff check .
+          uv run pyright
           uv run pytest
 
   publish:

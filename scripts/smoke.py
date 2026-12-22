@@ -228,9 +228,9 @@ def min_order_value(symbol: SymbolInfo) -> Decimal:
 
 
 async def plan_order(client: BtcTurkClient, report: Report) -> tuple[Decimal, Decimal] | None:
-    ok_info, info = await step(report, "order sizing: get_exchange_info", client.get_exchange_info)
-    ok_ticker, tickers = await step(report, "order sizing: get_tickers", lambda: client.get_tickers(PAIR))
-    if not (ok_info and ok_ticker):
+    _, info = await step(report, "order sizing: get_exchange_info", client.get_exchange_info)
+    _, tickers = await step(report, "order sizing: get_tickers", lambda: client.get_tickers(PAIR))
+    if info is None or tickers is None:
         return None
     symbol = next(s for s in info.symbols if s.name == PAIR)
     price_step = Decimal(1).scaleb(-symbol.denominator_scale)
@@ -244,13 +244,13 @@ async def plan_order(client: BtcTurkClient, report: Report) -> tuple[Decimal, De
 async def place_test_order(
     client: BtcTurkClient, report: Report, name: str, price: Decimal, quantity: Decimal
 ) -> int | None:
-    ok, submitted = await step(
+    _, submitted = await step(
         report,
         name,
         lambda: client.submit_order(PAIR, "buy", "limit", quantity=quantity, price=price),
         lambda o: f"id={o.id}",
     )
-    return submitted.id if ok else None
+    return submitted.id if submitted is not None else None
 
 
 async def wait_for_status(client: BtcTurkClient, order_id: int, expected: str) -> str:
@@ -292,15 +292,15 @@ async def check_order_lifecycle(client: BtcTurkClient, report: Report) -> None:
             lambda: client.get_open_orders(PAIR),
             lambda o: f"bids={len(o.bids)} asks={len(o.asks)}",
         )
-        report.check("order 1 is listed in open orders", ok and any(o.id == order_id for o in open_orders.bids))
+        report.check("order 1 is listed in open orders", open_orders is not None and any(o.id == order_id for o in open_orders.bids))
 
         ok, all_orders = await step(
             report, f"get_all_orders({PAIR})", lambda: client.get_all_orders(PAIR, limit=50), lambda o: f"count={len(o)}"
         )
-        report.check("order 1 is listed in all orders", ok and any(o.id == order_id for o in all_orders))
+        report.check("order 1 is listed in all orders", all_orders is not None and any(o.id == order_id for o in all_orders))
 
         ok, order = await step(report, "get_order", lambda: client.get_order(order_id), lambda o: f"status={o.status}")
-        report.check("order 1 is Untouched", ok and order.status == "Untouched")
+        report.check("order 1 is Untouched", order is not None and order.status == "Untouched")
 
         await step(
             report,
@@ -323,12 +323,12 @@ async def check_order_lifecycle(client: BtcTurkClient, report: Report) -> None:
             lambda: client.cancel_orders([second_id]),
             lambda r: f"success={r.success} uncancelled={len(r.uncancelled_orders)}",
         )
-        report.check("cancel_orders reports success", ok and result.success)
-        if ok:
+        report.check("cancel_orders reports success", result is not None and result.success)
+        if result is not None:
             await confirm_cancelled(client, report, second_id, open_ids)
     finally:
         for leftover in sorted(open_ids):
-            await step(report, f"cleanup: cancel_order({leftover})", lambda: client.cancel_order(leftover))
+            await step(report, f"cleanup: cancel_order({leftover})", lambda leftover=leftover: client.cancel_order(leftover))
 
 
 async def check_websocket(report: Report) -> None:

@@ -1,11 +1,23 @@
 [project]
 name = "btcturk-global"
-version = "0.1.1"
+dynamic = ["version"]
 description = "Unofficial Async Python client (REST + WebSocket) and MCP server for the BtcTurk Global API"
 readme = "README.md"
 requires-python = ">=3.11"
 license = "MIT"
 authors = [{ name = "Sinan Erdinç" }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Framework :: AsyncIO",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Office/Business :: Financial",
+    "Typing :: Typed",
+]
 dependencies = [
     "httpx[http2]>=0.28",
     "pydantic>=2.11,<3",
@@ -30,11 +42,17 @@ dev = [
     "pytest>=8",
     "pytest-asyncio>=1.0",
     "respx>=0.22",
+    "ruff>=0.8",
+    "pyright>=1.1.390",
 ]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+# Single source of truth for the version; publish.yml checks the release tag against it.
+path = "src/btcturk_global/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/btcturk_global"]
@@ -44,3 +62,27 @@ asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 markers = ["live: hits the real BtcTurk Global API (opt-in via BTCTURK_LIVE_TESTS=1)"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "ASYNC", "S", "SIM", "RUF"]
+ignore = [
+    "S101",   # assert is used for type narrowing
+    "RUF001", "RUF002", "RUF003",
+    "ASYNC109",  # `timeout` parameters are part of the public API (wait_connected and friends)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106", "S108", "B011", "E501", "ASYNC110"]
+"scripts/**" = ["S", "E501", "ASYNC240"]
+# pydantic copies mutable defaults per instance, so RUF012 is a false alarm on models.
+"src/btcturk_global/models/**" = ["RUF012"]
+
+[tool.pyright]
+include = ["src", "tests", "scripts"]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"

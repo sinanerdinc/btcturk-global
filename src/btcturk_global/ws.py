@@ -8,6 +8,7 @@ order books and the latest tickers, and exposes every event through a bounded qu
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import json
 import logging
 import random
@@ -185,10 +186,8 @@ class BtcTurkWebSocket:
             await self._ws.close()
         if self._task is not None:
             self._task.cancel()
-            try:
+            with contextlib.suppress(asyncio.CancelledError):
                 await self._task
-            except asyncio.CancelledError:
-                pass
         for task in list(self._background):
             task.cancel()
         self._publish(_CLOSED)
@@ -258,7 +257,7 @@ class BtcTurkWebSocket:
                 return
             delay = min(self._reconnect_max_delay, self._reconnect_min_delay * 2**attempt)
             attempt += 1
-            await asyncio.sleep(delay * random.uniform(0.5, 1.0))
+            await asyncio.sleep(delay * random.uniform(0.5, 1.0))  # noqa: S311 - reconnect jitter, not crypto
 
     async def _serve(self, ws: ClientConnection) -> None:
         self._ws = ws
@@ -370,10 +369,8 @@ class BtcTurkWebSocket:
 
     async def _leave(self, channel: str, event: str) -> None:
         # Leaving a channel we are not on gets no reply, so a timeout is not an error.
-        try:
+        with contextlib.suppress(WebSocketError):
             await self._request_ack(channel, event, join=False)
-        except WebSocketError:
-            pass
 
     async def _request_ack(self, channel: str, event: str, *, join: bool) -> SubscriptionResult:
         ws = self._ws
